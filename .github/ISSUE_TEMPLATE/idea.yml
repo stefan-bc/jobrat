@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest something JobRat could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: The problem first, then your idea if you have one.
+    validations:
+      required: true

@@ -1,0 +1,58 @@
+# JobRat: multi-user job tracker. Python stdlib + SQLite.
+# ./app holds the server and front end; ./data holds auth.db, users/<id>/jobs.db, users.txt, backups.
+services:
+  jobrat:
+    image: python:3.13-alpine
+    container_name: jobrat
+    command: ["python", "-u", "/app/server.py"]
+    ports:
+      - "${HOST_PORT:-2412}:2412"  # HOST_PORT in .env: the port on this machine
+    # JobRat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]  # for that first step; gone once JobRat is running
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 300
+    environment:
+      - TZ=UTC
+      - RUN_AS=1000:1000
+    # Site settings live in .env next to this file (not in git): PUBLIC_URL, and for sign-in other than passwords see README,
+    # and OWNER_EMAIL only for the one-off move from a single-user data/jobs.db.
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./app:/app:ro
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "python", "/app/health.py"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  # Off-site copies: encrypts data/backups and sends it to storage elsewhere once a day. Off unless .env has COMPOSE_PROFILES=offsite; see README.
+  offsite:
+    profiles: [offsite]
+    image: restic/restic:0.18.1
+    container_name: jobrat-offsite
+    entrypoint: ["/bin/sh", "/offsite.sh"]
+    environment:
+      - RESTIC_REPOSITORY=${RESTIC_REPOSITORY:-}
+      - RESTIC_PASSWORD=${RESTIC_PASSWORD:-}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+    volumes:
+      - ./app/offsite.sh:/offsite.sh:ro
+      - ./data/backups:/backups:ro
+      - offsite-cache:/root/.cache/restic
+    healthcheck:  # unhealthy when the last good copy is more than 26 hours old
+      test: ["CMD-SHELL", "find /tmp/ok -mmin -1560 | grep -q ok"]
+      interval: 10m
+      start_period: 30m
+    restart: unless-stopped
+
+volumes:
+  offsite-cache:

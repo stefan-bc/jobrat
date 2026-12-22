@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Neutral grounds and quiet tag colours: white or near-black panels on a grey page, colour kept for status.
+   Each theme sets a ground, an ink, a button and a link colour; the surfaces mix from them. */
+:root {
+  --radius: 0.5rem;
+  --bg: #ffffff; --fg: #333333; --pri: #333333; --link: #3f5ac3; --quiet: 74%;
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--bg);
+  --card-foreground: var(--fg);
+  --popover: var(--bg);
+  --popover-foreground: var(--fg);
+  --primary: var(--pri);
+  --primary-foreground: var(--bg);
+  --secondary: color-mix(in oklab, var(--bg), var(--fg) 7%);
+  --secondary-foreground: var(--fg);
+  --muted: color-mix(in oklab, var(--bg), var(--fg) 7%);
+  --muted-foreground: color-mix(in oklab, var(--bg), var(--fg) var(--quiet));
+  --accent: color-mix(in oklab, var(--bg), var(--fg) 9%);
+  --accent-foreground: var(--fg);
+  --border: color-mix(in oklab, var(--bg), var(--fg) 9%);
+  --input: color-mix(in oklab, var(--bg), var(--fg) 14%);
+  --ring: color-mix(in oklab, var(--link), var(--bg) 30%);
+  --sidebar: color-mix(in oklab, var(--bg), var(--fg) 2%);
+  --sidebar-foreground: var(--fg);
+  --sidebar-primary: var(--pri);
+  --sidebar-primary-foreground: var(--bg);
+  --sidebar-accent: color-mix(in oklab, var(--bg), var(--fg) 7%);
+  --sidebar-accent-foreground: var(--fg);
+  --sidebar-border: color-mix(in oklab, var(--bg), var(--fg) 9%);
+  --sidebar-ring: color-mix(in oklab, var(--pri), var(--bg) 30%);
+  /* on a light ground: dark enough to read as text on their own tint */
+  --destructive: #c23b38;
+  --tone-blue: #3f5ac3;
+  --tone-green: #247f50;
+  --tone-purple: #7a47b2;
+  --tone-jade: #1f7f5d;
+  --tone-orange: #b54f00;
+  --tone-red: #c23a36;
+  --tone-amber: #8f5f00;
+  --tone-gray: #5f5f5f;
+  --selected: color-mix(in oklab, var(--bg), var(--link) 9%);
+  --tone-blue-bg: #edf2fe;
+  --tone-green-bg: #e6f6eb;
+  --tone-purple-bg: #f7edfe;
+  --tone-jade-bg: #e6f7ed;
+  --tone-orange-bg: #ffefd6;
+  --tone-red-bg: #feebec;
+  --tone-amber-bg: #fff7c2;
+  --tone-gray-bg: color-mix(in oklab, var(--bg), var(--fg) 7%);
+}
+
+/* on a dark ground */
+.dark {
+  --bg: #171717; --fg: #ebebeb; --pri: #ebebeb; --link: #a1b0ff; --quiet: 64%;
+  --card: color-mix(in oklab, var(--bg), var(--fg) 3%);
+  --popover: color-mix(in oklab, var(--bg), var(--fg) 5%);
+  --destructive: #ff918c;
+  --tone-blue: #a1b0ff;
+  --tone-green: #6fd392;
+  --tone-purple: #cc9eff;
+  --tone-jade: #66d5a7;
+  --tone-orange: #ffa161;
+  --tone-red: #ff918c;
+  --tone-amber: #ffcc4a;
+  --tone-gray: #b3b3b3;
+  --tone-blue-bg: #1b2446;
+  --tone-green-bg: #192d21;
+  --tone-purple-bg: #2d1c39;
+  --tone-jade-bg: #172d23;
+  --tone-orange-bg: #331e0b;
+  --tone-red-bg: #3b1519;
+  --tone-amber-bg: #302008;
+  --tone-gray-bg: color-mix(in oklab, var(--bg), var(--fg) 12%);
+}
+@theme inline {
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-link: var(--link);
+  --color-selected: var(--selected);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+@layer base {
+  * { @apply border-border outline-ring/50; }
+  html, body, #root { height: 100%; height: 100dvh; }
+  .no-bar { scrollbar-width: none; }
+  body { @apply bg-background text-foreground text-sm antialiased overflow-hidden; }
+}
+
+/* Job ads and answers rendered from HTML */
+.rich { line-height: 1.6; overflow-wrap: anywhere; }
+.rich :is(h1, h2, h3, h4) { font-weight: 600; margin: 1em 0 .4em; font-size: 1em; }
+.rich p { margin: 0 0 .7em; }
+.rich ul, .rich ol { margin: 0 0 .7em; padding-left: 1.3em; }
+.rich ul { list-style: disc; }
+.rich ol { list-style: decimal; }
+.rich a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.rich > :last-child { margin-bottom: 0; }
+
+/* Table: a hovered cell grows over its neighbours to show the whole text. */
+@media (hover: hover) and (pointer: fine) {
+  td:has(.cell .txt):hover { overflow: visible; position: relative; z-index: 4; }
+  td:has(.cell .txt):hover .cell { position: relative; width: max-content; min-width: 100%; background: var(--popover); box-shadow: 0 2px 8px rgb(0 0 0 / .35); padding-right: 12px; }
+  td:has(.cell .txt):hover .txt { overflow: visible; text-overflow: clip; }
+}

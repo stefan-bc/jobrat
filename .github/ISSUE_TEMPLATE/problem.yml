@@ -1,0 +1,32 @@
+name: Something doesn't work
+description: Report a problem with JobRat
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everyone can read this. Leave out passwords, keys and your real job details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead. Screenshots help.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you run JobRat?
+      options: [Docker image, Docker from the code, Without Docker, I use cloud.jobrat.app]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Computer and browser
+      placeholder: Raspberry Pi 5, Firefox on Android
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From `docker compose logs --tail 50 jobrat`. Check it for private details first.
+      render: text
