@@ -1,14 +1,16 @@
-![Jobs on a board, one column per status](docs/screenshot.webp)
-
-![Stats page](docs/stats.webp)
-
-![On a phone: the list, an open job and stats](docs/phone.webp)
+# JobRat
 
 A small job application tracker for a few people. You get a table of applications, a side panel for each one, company profiles, interview stages and a stats page. Connect Claude, ChatGPT or another app that supports MCP, and it can work with all of it: draft a cover letter from your own snippets, prepare you for an interview with questions you've had before, or work out which CV gets replies.
 
 If you write your CVs in [Reactive Resume](https://rxresu.me), JobRat can connect to it, [show them and link each one to the jobs you sent it to](#reactive-resume).
 
 You run it on your own computer or server, and your data stays there. It works in a phone's browser too. Try it with made-up jobs at [demo.jobrat.app](https://demo.jobrat.app). The [wiki](wiki/README.md) covers what can go wrong, and [CHANGELOG.md](CHANGELOG.md) what is new. Found a problem? [Open an issue](https://github.com/stefan-bc/jobrat/issues/new/choose) or [write to us](https://jobrat.app/#contact).
+
+![Jobs on a board, one column per status](docs/screenshot.webp)
+
+![Stats page](docs/stats.webp)
+
+![On a phone: the list, an open job and stats](docs/phone.webp)
 
 ## Run it with Docker
 
@@ -17,6 +19,35 @@ mkdir jobrat && cd jobrat
 curl -O https://raw.githubusercontent.com/stefan-bc/jobrat/main/docker/compose.yaml
 docker compose up -d
 ```
+
+<details>
+<summary>Or copy compose.yaml</summary>
+
+```yaml
+# JobRat from the ready-made image. Your data is in ./data next to this file.
+services:
+  jobrat:
+    image: ghcr.io/stefan-bc/jobrat:latest
+    container_name: jobrat
+    ports:
+      - "${HOST_PORT:-2412}:2412"  # HOST_PORT in .env: the port on this machine
+    # JobRat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1g
+    pids_limit: 300
+    env_file:  # settings such as PUBLIC_URL; see the README
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+```
+
+</details>
 
 Open http://localhost:2412 and create your account. Data is stored in `./data`. Set `HOST_PORT` in `.env` to use a different port. `HOST_PORT=127.0.0.1:2412` keeps JobRat off the network, so only this machine can open it; use that behind a reverse proxy on the same machine. Docker's ports skip firewalls such as ufw. To update:
 
