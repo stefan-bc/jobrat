@@ -1,6 +1,6 @@
 # JobRat
 
-A small job application tracker for a few people. You get a table of applications, a side panel for each one, company profiles, interview stages and a stats page. Connect Claude, ChatGPT or another app that supports MCP, and it can work with all of it: draft a cover letter from your own snippets, prepare you for an interview with questions you've had before, or work out which CV gets replies.
+A small job application tracke. You get a table of applications, a side panel, company profiles, interview stages and a stats page. Connect Claude, ChatGPT or another app that supports MCP, and it can work with all of it: draft a cover letter from your own snippets, prepare you for an interview with questions you've had before, or work out which CV gets replies.
 
 If you write your CVs in [Reactive Resume](https://rxresu.me), JobRat can connect to it, [show them and link each one to the jobs you sent it to](#reactive-resume).
 
