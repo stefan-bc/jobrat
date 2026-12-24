@@ -30,7 +30,7 @@ With the password off, an email address is enough to sign in. A server with one 
 
 ### "Too many tries"
 
-Ten wrong tries in 15 minutes block sign-in to that account from that address. The message says how long is left. If it was someone else and JobRat is behind a reverse proxy, set `CLIENT_IP_HEADER` as the [README](../README.md#password-default) describes, so that their tries don't count as yours.
+Ten wrong tries in 15 minutes block sign-in to that account from that address. The message says how long is left. If it was someone else and JobRat is behind a reverse proxy, set `CLIENT_IP_HEADER` as [Server settings](Server.md#wrong-passwords) describes, so that their tries don't count as yours.
 
 ### A lost password or authenticator
 
@@ -60,7 +60,7 @@ If the log says "can't hand /data to user 1000", the disk doesn't allow a change
 
 JobRat copies every database once a day and keeps 14 days, but the copies are in `data/backups/` on the same disk as the originals. Copy `data/` to another machine as well. It holds the hashed passwords and the authenticator secrets, so keep that copy private.
 
-JobRat can also send an encrypted copy to online storage every day; the README has the settings. If the storage is a Cloudflare R2 bucket limited to the EU, use the address with `.eu.` in it, because the default one doesn't find the bucket. Just after you turn R2 on, both addresses can refuse connections for a minute.
+JobRat can also send an encrypted copy to online storage every day; [Server settings](Server.md#backups) has the details. If the storage is a Cloudflare R2 bucket limited to the EU, use the address with `.eu.` in it, because the default one doesn't find the bucket. Just after you turn R2 on, both addresses can refuse connections for a minute.
 
 ### Restoring a backup
 

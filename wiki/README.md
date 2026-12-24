@@ -1,8 +1,14 @@
 # JobRat wiki
 
+- [Server settings](Server.md): sign-in, email, backups and every other option.
+- [AI apps](AI-apps.md): connect Claude, ChatGPT and others, and what they can do.
 - [What can go wrong](What-can-go-wrong.md): messages you may see, what causes them and what fixes them.
 
-How to run, deploy and configure the server is in the [main README](../README.md).
+To install JobRat, see the [main README](../README.md).
+
+## Keyboard
+
+`⌘K` to search everything · `⌘B` to fold the sidebar · `j`/`k` or arrows to move · `Enter` to open a job · `x` to select · `n` for a new job · `/` to search · `Esc` to close
 
 ## Adding to it
 
