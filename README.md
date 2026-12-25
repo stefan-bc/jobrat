@@ -1,6 +1,6 @@
 # JobRat
 
-Self-hosted job application tracker. It helps you organise your job search and makes it less boring. Works with Claude, ChatGPT and any other AI app that supports MCP.
+Self-hosted job application tracker that makes job hunting less boring. Works with Claude, ChatGPT and any other AI app that supports MCP.
 
 [Demo](https://demo.jobrat.app) · [Website](https://jobrat.app) · [Help](https://jobrat.app/help) · [Chrome extension](https://chromewebstore.google.com/detail/lmopikabhafjkdjpokphbjdggdafmdmk)
 
