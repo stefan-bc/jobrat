@@ -22,13 +22,13 @@ export function ConnectPage({ logo, email }) {
   return (
     <div className="grid h-full place-items-center overflow-y-auto p-6">
       <main className="flex w-full max-w-sm flex-col gap-4 rounded-xl border bg-card p-6 shadow-sm">
-        <div className="flex items-center gap-2 font-semibold">{logo}JobRat</div>
+        <div className="flex items-center gap-2 font-semibold">{logo}Jobrat</div>
         {sent ? <><h1 className="text-lg font-semibold">Going back to {app.name}</h1><p className="text-muted-foreground">You can close this page if it stays open.</p></>
-          : !app ? <><h1 className="text-lg font-semibold">This app can't connect</h1><p role="alert" className="text-muted-foreground">{error}.</p><Button size="sm" className="w-full" render={<a href="/" />}>Open JobRat</Button></>
+          : !app ? <><h1 className="text-lg font-semibold">This app can't connect</h1><p role="alert" className="text-muted-foreground">{error}.</p><Button size="sm" className="w-full" render={<a href="/" />}>Open Jobrat</Button></>
           : (
             <>
               <div>
-                <h1 className="text-lg font-semibold break-words">Let {app.name} use your JobRat?</h1>
+                <h1 className="text-lg font-semibold break-words">Let {app.name} use your Jobrat?</h1>
                 <p className="mt-1 text-sm break-words text-muted-foreground">Signed in as {email}</p>
               </div>
               <ul className="flex flex-col gap-2 text-sm">

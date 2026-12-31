@@ -319,7 +319,7 @@ class Login:
         secret = base64.b32encode(secrets.token_bytes(20)).decode()
         with self.lock:
             self.db.execute("UPDATE logins SET totp_pending=? WHERE user_id=? AND totp IS NULL AND password<>''", (secret, user_id))
-        return {"secret": secret, "uri": f"otpauth://totp/JobRat:{quote(email)}?secret={secret}&issuer=JobRat"}
+        return {"secret": secret, "uri": f"otpauth://totp/Jobrat:{quote(email)}?secret={secret}&issuer=Jobrat"}
 
     def two_step_finish(self, user_id, code):
         self._attempt(user_id)

@@ -1,10 +1,10 @@
-# JobRat wiki
+# Jobrat wiki
 
 - [Server settings](Server.md): sign-in, email, backups and every other option.
 - [AI apps](AI-apps.md): connect Claude, ChatGPT and others, and what they can do.
 - [What can go wrong](What-can-go-wrong.md): messages you may see, what causes them and what fixes them.
 
-To install JobRat, see the [main README](../README.md).
+To install Jobrat, see the [main README](../README.md).
 
 ## Keyboard
 

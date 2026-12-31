@@ -1,4 +1,4 @@
-# JobRat: multi-user job tracker. Python stdlib + SQLite.
+# Jobrat: multi-user job tracker. Python stdlib + SQLite.
 # ./app holds the server and front end; ./data holds auth.db, users/<id>/jobs.db, users.txt, backups.
 services:
   jobrat:
@@ -7,11 +7,11 @@ services:
     command: ["python", "-u", "/app/server.py"]
     ports:
       - "${HOST_PORT:-2412}:2412"  # HOST_PORT in .env: the port on this machine
-    # JobRat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
+    # Jobrat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
-    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]  # for that first step; gone once JobRat is running
+    cap_add: [CHOWN, DAC_OVERRIDE, SETUID, SETGID]  # for that first step; gone once Jobrat is running
     security_opt: ["no-new-privileges:true"]
     mem_limit: 1g
     pids_limit: 300

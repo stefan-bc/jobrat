@@ -3,7 +3,7 @@
 An app registers, sends the person to /oauth/authorize, and swaps the one-time code for a short access token.
 Access tokens open /api/mcp and nothing else. The database holds only hashes.
 A phone app comes back to its own address (com.example.app:/path, as RFC 8252 describes) and swaps its access token once
-for a JobRat key, the same as one made under Settings, at /api/app-key.
+for a Jobrat key, the same as one made under Settings, at /api/app-key.
 """
 import base64, hashlib, hmac, json, re, secrets, time
 from urllib.parse import urlencode, urlsplit
@@ -75,7 +75,7 @@ class OAuth:
     # --- addresses that apps read first
     @staticmethod
     def resource_metadata(base):
-        return {"resource": base + "/api/mcp", "authorization_servers": [base], "bearer_methods_supported": ["header"], "resource_name": "JobRat"}
+        return {"resource": base + "/api/mcp", "authorization_servers": [base], "bearer_methods_supported": ["header"], "resource_name": "Jobrat"}
 
     @staticmethod
     def server_metadata(base):
@@ -107,7 +107,7 @@ class OAuth:
         with self.lock:
             c = self.db.execute("SELECT * FROM oauth_clients WHERE id=?", (str(a.get("client_id") or ""),)).fetchone()
         if not c:
-            raise OAuthError("invalid_client", "JobRat doesn't know this app. Remove the connection in the app and add it again")
+            raise OAuthError("invalid_client", "Jobrat doesn't know this app. Remove the connection in the app and add it again")
         redirect = str(a.get("redirect_uri") or "")
         if not _redirect_ok(redirect) or not any(_same_redirect(redirect, r) for r in json.loads(c["redirects"])):
             raise OAuthError("invalid_redirect_uri", "This app asked to be sent to an address it didn't register")

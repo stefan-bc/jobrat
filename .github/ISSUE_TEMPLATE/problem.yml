@@ -1,5 +1,5 @@
 name: Something doesn't work
-description: Report a problem with JobRat
+description: Report a problem with Jobrat
 labels: [bug]
 body:
   - type: markdown
@@ -15,7 +15,7 @@ body:
   - type: dropdown
     id: how
     attributes:
-      label: How do you run JobRat?
+      label: How do you run Jobrat?
       options: [Docker image, Docker from the code, Without Docker, I use cloud.jobrat.app]
     validations:
       required: true

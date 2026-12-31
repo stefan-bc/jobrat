@@ -129,7 +129,7 @@ function RestoreData({ call, toast, reload }) {
     try {
       const text = await f.text();
       let backup;
-      try { backup = JSON.parse(text); } catch { throw new Error("This isn't a JobRat download. Choose the JSON file from Download my data"); }
+      try { backup = JSON.parse(text); } catch { throw new Error("This isn't a Jobrat download. Choose the JSON file from Download my data"); }
       setPre(await api("POST", "import/backup", { backup })); setFile({ name: f.name, backup });
     } catch (x) { setProblem(x.status === 413 ? "This file is too large to restore" : x.message); } finally { setBusy(false); }
   };
@@ -153,7 +153,7 @@ function RestoreData({ call, toast, reload }) {
           <div className="grid grid-cols-[1fr_4rem_5rem] gap-3 px-3 py-2 text-xs text-muted-foreground"><span /><span className="text-right">In the file</span><span className="text-right">To restore</span></div>
           {kinds.map(([k, l]) => <div key={k} className="grid grid-cols-[1fr_4rem_5rem] gap-3 px-3 py-2 tabular-nums"><span>{l}</span><span className="text-right text-muted-foreground">{pre.inFile[k]}</span><span className="text-right">{pre.new[k]}</span></div>)}
         </div>
-        <Hint>{any ? "The rest is already in JobRat and stays as it is." : "Everything in this file is already in JobRat. Restoring only fills in empty company and CV details."}</Hint>
+        <Hint>{any ? "The rest is already in Jobrat and stays as it is." : "Everything in this file is already in Jobrat. Restoring only fills in empty company and CV details."}</Hint>
         <Button className="w-fit" disabled={busy} onClick={save}>{busy ? "Restoring…" : "Restore"}</Button>
       </>}
     </>
@@ -190,7 +190,7 @@ function ImportJobs({ call, toast, reload }) {
         <Ic name="IconUpload" />{pre ? "Choose another file" : "Choose a CSV file"}
         <input type="file" accept=".csv,.tsv,.txt,text/csv" className="sr-only" onChange={choose} />
       </label>
-      {!pre && <Hint>From a spreadsheet saved as CSV, or a JobRat download. Jobs you've already saved are skipped.</Hint>}
+      {!pre && <Hint>From a spreadsheet saved as CSV, or a Jobrat download. Jobs you've already saved are skipped.</Hint>}
       {added !== null && !pre && <p>{added === 1 ? "1 job" : `${added} jobs`} imported. They're on Home.</p>}
       {pre && <>
         <p>
@@ -223,7 +223,7 @@ function ImportJobs({ call, toast, reload }) {
 export function SettingsPage({ section, openSection, back, call, toast, me, fmt, updateFmt, reload }) {
   const ask = useAsk();
   const demo = me?.signedInBy === "demo"; // nothing to connect, download or sign in to
-  const own = me?.signedInBy === "password"; // JobRat's own sign-in, not a proxy's
+  const own = me?.signedInBy === "password"; // Jobrat's own sign-in, not a proxy's
   const [account, refreshAccount] = useAccount(own);
   const at = SECTIONS[section] && (!["password", "two-step", "delete"].includes(section) || (own && account && (section !== "two-step" || account.password))) ? section : null;
   const [theme, setTheme] = useState(getTheme);
@@ -246,7 +246,7 @@ export function SettingsPage({ section, openSection, back, call, toast, me, fmt,
   const loadApps = useCallback(() => { call("GET", "apps").then(setApps).catch(() => {}); }, [call]);
   useEffect(() => { loadApps(); }, [loadApps]);
   const disconnect = async (a) => {
-    if (!(await ask(`Remove ${a.name}?`, "It loses access to your JobRat now. You can connect it again later.", "Remove"))) return;
+    if (!(await ask(`Remove ${a.name}?`, "It loses access to your Jobrat now. You can connect it again later.", "Remove"))) return;
     await call("DELETE", "apps/" + a.id); loadApps(); toast(`${a.name} removed`);
   };
 
@@ -333,7 +333,7 @@ export function SettingsPage({ section, openSection, back, call, toast, me, fmt,
             </Row>}
             </>}
             <Conn {...conn("import")} desc="From a spreadsheet or another tracker"><ImportJobs call={call} toast={toast} reload={reload} /></Conn>
-            {!demo && <Conn {...conn("restore")} desc="From a JSON file you downloaded from JobRat"><RestoreData call={call} toast={toast} reload={reload} /></Conn>}
+            {!demo && <Conn {...conn("restore")} desc="From a JSON file you downloaded from Jobrat"><RestoreData call={call} toast={toast} reload={reload} /></Conn>}
           </Group>
 
           {own && account && (
@@ -366,7 +366,7 @@ export function SettingsPage({ section, openSection, back, call, toast, me, fmt,
               </div>
             </Conn>
 
-            <Conn {...conn("keys")} desc="Apps and scripts that can use your JobRat" state={!at && <Off>{access.length ? `${access.length} with access` : "None"}</Off>}>
+            <Conn {...conn("keys")} desc="Apps and scripts that can use your Jobrat" state={!at && <Off>{access.length ? `${access.length} with access` : "None"}</Off>}>
               {access.length > 0 && (
                 <section className="flex flex-col gap-2">
                   <h3 className="font-medium">Has access now</h3>
@@ -384,12 +384,12 @@ export function SettingsPage({ section, openSection, back, call, toast, me, fmt,
 
               <section className="flex flex-col gap-2">
                 <h3 className="font-medium">Connect an app</h3>
-                <Hint>You sign in to JobRat and press Allow. No API key needed.</Hint>
+                <Hint>You sign in to Jobrat and press Allow. No API key needed.</Hint>
                 <div className="divide-y rounded-md border">
                   {hosted && (
                     <div className="flex items-center gap-3 px-3 py-2.5">
                       <span className="grid w-4 shrink-0 place-items-center"><ClaudeMark size={15} className="text-[#D97757]" /></span>
-                      <div className="min-w-0 flex-1"><div className="font-medium">Claude</div><Hint>Opens JobRat's page in Claude's directory</Hint></div>
+                      <div className="min-w-0 flex-1"><div className="font-medium">Claude</div><Hint>Opens Jobrat's page in Claude's directory</Hint></div>
                       <Button variant="outline" size="sm" render={<a href="https://claude.ai/directory/e4bf6ce4-d33b-46f8-a76b-0990a6e2da02" target="_blank" rel="noreferrer" />}>Connect<Ic name="IconExternal" /></Button>
                     </div>
                   )}
@@ -439,10 +439,10 @@ export function SettingsPage({ section, openSection, back, call, toast, me, fmt,
               </section>
             </Conn>
           </Group>}
-          <Group title="About JobRat" at={at}>
+          <Group title="About Jobrat" at={at}>
             <LinkRow href="https://jobrat.app" icon="IconWorld" label="Website" to="jobrat.app" />
             {GITHUB_URL && <LinkRow href={GITHUB_URL} icon="IconCode" label="Source code" to="GitHub" />}
-            {SUPPORT_URL && <LinkRow href={SUPPORT_URL} icon="IconHeart" label="Support JobRat" to="GitHub Sponsors" />}
+            {SUPPORT_URL && <LinkRow href={SUPPORT_URL} icon="IconHeart" label="Support Jobrat" to="GitHub Sponsors" />}
           </Group>
         </div>
       </div>

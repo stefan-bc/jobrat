@@ -57,7 +57,7 @@ const passwordOk = (x) => (x.length < MIN_PASSWORD ? `Use a password of at least
 const Card = ({ logo, children }) => (
   <div className="grid h-full place-items-center overflow-y-auto p-6">
     <main className="flex w-full max-w-sm flex-col gap-4 rounded-xl border bg-card p-6 shadow-sm">
-      <div className="flex items-center gap-2 font-semibold">{logo}JobRat</div>
+      <div className="flex items-center gap-2 font-semibold">{logo}Jobrat</div>
       {children}
     </main>
   </div>
@@ -101,7 +101,7 @@ function LinkForm({ fresh, email, meta, onBack }) {
   if (fresh && meta.signUpFull) return (
     <>
       <h1 className="text-lg font-semibold">Sign-up is closed</h1>
-      <p className="text-muted-foreground">This JobRat is not taking new accounts. If you already have one, you can still sign in.</p>
+      <p className="text-muted-foreground">This Jobrat is not taking new accounts. If you already have one, you can still sign in.</p>
       <p className="text-muted-foreground">You can run your own copy instead. See <a className="text-foreground underline underline-offset-2" href="https://jobrat.app">jobrat.app</a>.</p>
       <Button size="sm" className="w-full" onClick={() => onBack(email)}>Back to sign in</Button>
     </>
@@ -139,7 +139,7 @@ export function LinkPage({ logo }) {
     const r = await api("POST", code ? "google/code" : "link/use", { token, ...(code ? { code: v.code } : { password: v.password }) });
     if (r.signedIn) location.replace("/"); else setDone(true);
   });
-  if (problem) return <Card logo={logo}><h1 className="text-lg font-semibold">{problem.data?.full ? "Sign-up is closed" : "This link doesn't work"}</h1><p role="alert" className="text-muted-foreground">{problem.data?.full ? "This JobRat is not taking new accounts" : problem.message}.</p><Button size="sm" className="w-full" render={<a href="/" />}>Go to sign in</Button></Card>;
+  if (problem) return <Card logo={logo}><h1 className="text-lg font-semibold">{problem.data?.full ? "Sign-up is closed" : "This link doesn't work"}</h1><p role="alert" className="text-muted-foreground">{problem.data?.full ? "This Jobrat is not taking new accounts" : problem.message}.</p><Button size="sm" className="w-full" render={<a href="/" />}>Go to sign in</Button></Card>;
   if (done) return <Card logo={logo}><h1 className="text-lg font-semibold">Your password is changed</h1><p className="text-muted-foreground">Sign in with it and the code from your authenticator app.</p><Button size="sm" className="w-full" render={<a href="/" />}>Go to sign in</Button></Card>;
   if (!who) return null;
   return (
@@ -169,7 +169,7 @@ export function SignInPage({ logo, meta, onDone, retry }) {
   if (waiting) return null;
   return (
     <Card logo={logo}>
-        {meta.failed ? <><p className="text-muted-foreground">JobRat did not answer.</p><Button size="sm" className="w-full" onClick={retry}>Try again</Button></>
+        {meta.failed ? <><p className="text-muted-foreground">Jobrat did not answer.</p><Button size="sm" className="w-full" onClick={retry}>Try again</Button></>
           : !password ? <p className="text-muted-foreground">You are not signed in.</p>
           : setup ? <SetupForm onDone={onDone} />
           : link ? <LinkForm {...link} email={email} meta={meta.signIn} onBack={(e) => { setEmail(e); setLink(null); }} />
@@ -219,7 +219,7 @@ function PasswordForm({ onDone, meta, problem, email, askLink }) {
       <Failure>{f.err.form}</Failure>
       <Button type="submit" size="sm" className="w-full" disabled={f.busy}>{f.busy ? "Signing in…" : step === "email" ? "Continue" : "Sign in"}</Button>
       {step === "password" && meta.email && <Button variant="ghost" size="sm" className="w-full" onClick={() => askLink(false, f.v.email)}>Forgot your password?</Button>}
-      {step !== "code" && meta.signUp && <Swap ask="New to JobRat?" go="Create an account" onClick={() => askLink(true, f.v.email)} />}
+      {step !== "code" && meta.signUp && <Swap ask="New to Jobrat?" go="Create an account" onClick={() => askLink(true, f.v.email)} />}
       {step === "code" && (
         <div className="flex flex-wrap justify-between gap-2">
           <Button variant="ghost" size="sm" onClick={() => back("email")}>Back</Button>
@@ -237,7 +237,7 @@ function SetupForm({ onDone }) {
     <form ref={f.form} onSubmit={submit} noValidate className="flex flex-col gap-4">
       <h1 className="text-lg font-semibold">Create your account</h1>
       <FormField label="Email" type="email" autoComplete="username" autoFocus {...f.field("email")} />
-      <FormField label="Password (optional)" note={`${LONG}. Leave it empty to open JobRat without a password`} type="password" autoComplete="new-password" {...f.field("password")} />
+      <FormField label="Password (optional)" note={`${LONG}. Leave it empty to open Jobrat without a password`} type="password" autoComplete="new-password" {...f.field("password")} />
       <Failure>{f.err.form}</Failure>
       <Button type="submit" size="sm" className="w-full" disabled={f.busy}>{f.busy ? "Saving…" : "Create account"}</Button>
     </form>

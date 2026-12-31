@@ -4,7 +4,7 @@ Put settings in a file called `.env`, next to `compose.yaml`, then run `docker c
 
 | Setting | Default | What it does |
 |---|---|---|
-| `HOST_PORT` | `2412` | The port on your machine. `127.0.0.1:2412` keeps JobRat off the network. |
+| `HOST_PORT` | `2412` | The port on your machine. `127.0.0.1:2412` keeps Jobrat off the network. |
 | `PUBLIC_URL` | none | The address people use, such as `https://jobs.example.com`. AI apps need it to sign in. |
 | `BACKUP_DAYS` | `14` | How many days of backups to keep. |
 
@@ -32,7 +32,7 @@ Accounts that came from a sign-in proxy need this once too, if you switch to pas
 
 Ten wrong tries in 15 minutes block that address from the account until the 15 minutes are up. A hundred block the account from everywhere. Browsers already signed in carry on.
 
-Behind a reverse proxy, everyone seems to have the same address, so a stranger's wrong tries can block you too. Set `CLIENT_IP_HEADER` to the header your proxy puts the visitor's address in, such as `X-Real-IP`, or `CF-Connecting-IP` for Cloudflare. The proxy has to overwrite any copy a visitor sends, and nobody should be able to reach JobRat without going through it.
+Behind a reverse proxy, everyone seems to have the same address, so a stranger's wrong tries can block you too. Set `CLIENT_IP_HEADER` to the header your proxy puts the visitor's address in, such as `X-Real-IP`, or `CF-Connecting-IP` for Cloudflare. The proxy has to overwrite any copy a visitor sends, and nobody should be able to reach Jobrat without going through it.
 
 ### What's stored
 
@@ -58,9 +58,9 @@ alex = alex@example.com
 sam = sam@example.com, sam.work@example.com
 ```
 
-Anyone not listed gets an account named after their email. Restart JobRat after you change the file.
+Anyone not listed gets an account named after their email. Restart Jobrat after you change the file.
 
-Cloudflare Access or another gate in front of JobRat is separate. JobRat ignores it and still asks for its own sign-in.
+Cloudflare Access or another gate in front of Jobrat is separate. Jobrat ignores it and still asks for its own sign-in.
 
 ## Email links
 
@@ -69,10 +69,10 @@ With a [Resend](https://resend.com) key, the sign-in page gets a "Forgot your pa
 ```sh
 PUBLIC_URL=https://jobs.example.com
 RESEND_API_KEY=...
-MAIL_FROM=JobRat <hello@example.com>
+MAIL_FROM=Jobrat <hello@example.com>
 ```
 
-Use a domain you verified with Resend. JobRat stops at 90 emails a day. Change that with `MAIL_DAILY_LIMIT`.
+Use a domain you verified with Resend. Jobrat stops at 90 emails a day. Change that with `MAIL_DAILY_LIMIT`.
 
 ## Google sign-in
 
@@ -96,9 +96,9 @@ Anyone can delete their account in Settings. Daily backups still hold it for up 
 
 ## Backups
 
-JobRat copies everyone's data to `data/backups` every day, on the same disk.
+Jobrat copies everyone's data to `data/backups` every day, on the same disk.
 
-For encrypted copies somewhere else, run JobRat [from the code](#run-from-the-code), create a private bucket with any S3-compatible storage, such as Cloudflare R2 or Backblaze B2, and add this to `.env`:
+For encrypted copies somewhere else, run Jobrat [from the code](#run-from-the-code), create a private bucket with any S3-compatible storage, such as Cloudflare R2 or Backblaze B2, and add this to `.env`:
 
 ```sh
 COMPOSE_PROFILES=offsite
@@ -123,11 +123,11 @@ Then follow [Restoring a backup](What-can-go-wrong.md#restoring-a-backup).
 Each person connects their own, in Settings.
 
 - If it's behind Cloudflare Access, add a service token in the same place.
-- On a server with several accounts, JobRat only follows Reactive Resume to another address if that address is public. If you get a message about this, enter the address people use for Reactive Resume.
+- On a server with several accounts, Jobrat only follows Reactive Resume to another address if that address is public. If you get a message about this, enter the address people use for Reactive Resume.
 
 ## Logos
 
-JobRat gets a company's logo and description from its own website. If there's no usable logo there, it asks Google's icon service, which gets the company's web address and nothing else.
+Jobrat gets a company's logo and description from its own website. If there's no usable logo there, it asks Google's icon service, which gets the company's web address and nothing else.
 
 Wrong logo? Add `Company Name=example.com` to `data/domains.txt` and delete that company's file in `data/logos/`.
 

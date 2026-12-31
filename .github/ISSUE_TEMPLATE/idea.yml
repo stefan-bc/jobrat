@@ -1,5 +1,5 @@
 name: Idea
-description: Suggest something JobRat could do
+description: Suggest something Jobrat could do
 labels: [enhancement]
 body:
   - type: textarea

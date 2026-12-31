@@ -1,13 +1,13 @@
 # AI apps
 
-Any app that supports MCP can connect to JobRat.
+Any app that supports MCP can connect to Jobrat.
 
 ## Claude, ChatGPT and others
 
-Your JobRat needs an https address the app can reach, and [`PUBLIC_URL`](Server.md) set to it.
+Your Jobrat needs an https address the app can reach, and [`PUBLIC_URL`](Server.md) set to it.
 
 1. Add `https://jobs.example.com/api/mcp` to your app as a custom connector.
-2. Sign in to JobRat and press Allow.
+2. Sign in to Jobrat and press Allow.
 
 The app then shows under "Claude and other apps" in Settings, where you can remove it. It loses access after 90 days without use.
 
@@ -21,7 +21,7 @@ Let these through:
 - `/oauth/register`, `/oauth/token` and `/oauth/revoke`
 - `/.well-known/oauth-*`
 
-JobRat checks the sign-in on `/api/mcp` itself.
+Jobrat checks the sign-in on `/api/mcp` itself.
 
 ## API keys
 

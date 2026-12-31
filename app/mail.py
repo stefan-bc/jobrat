@@ -2,7 +2,7 @@
 import html, json, os, queue, re, threading, time, urllib.error, urllib.request
 
 KEY = os.environ.get("RESEND_API_KEY", "").strip()
-FROM = os.environ.get("MAIL_FROM", "").strip()  # e.g. JobRat <hello@example.com>
+FROM = os.environ.get("MAIL_FROM", "").strip()  # e.g. Jobrat <hello@example.com>
 DAILY = int(os.environ.get("MAIL_DAILY_LIMIT", "90"))
 on = bool(KEY and FROM)
 _q, _sent, _started, _count = queue.Queue(500), [], threading.Lock(), threading.Lock()

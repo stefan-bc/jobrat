@@ -1,11 +1,11 @@
 ---
 name: jobrat
-description: How to use the JobRat job-application tracker through its MCP server (tools add_job, find_job, update_job, set_note, add_stage, update_stage, list_cvs, get_cv, stats and the rest). Use whenever logging a job application, updating one after an email, call, interview, rejection or offer, recording interview stages or questions, researching a company, or reviewing which CV, route or source gets interviews. Also use when the user mentions JobRat, their job tracker, or asks "did I apply to X".
+description: How to use the Jobrat job-application tracker through its MCP server (tools add_job, find_job, update_job, set_note, add_stage, update_stage, list_cvs, get_cv, stats and the rest). Use whenever logging a job application, updating one after an email, call, interview, rejection or offer, recording interview stages or questions, researching a company, or reviewing which CV, route or source gets interviews. Also use when the user mentions Jobrat, their job tracker, or asks "did I apply to X".
 ---
 
-# JobRat
+# Jobrat
 
-JobRat tracks job applications. Everything goes through its MCP server (`jobrat`). The user's own job-hunt procedure (where to search, form answers, which CV for which role) lives in their own notes; this skill covers only how to record things so the app's pages and stats stay right.
+Jobrat tracks job applications. Everything goes through its MCP server (`jobrat`). The user's own job-hunt procedure (where to search, form answers, which CV for which role) lives in their own notes; this skill covers only how to record things so the app's pages and stats stay right.
 
 ## Before adding anything
 

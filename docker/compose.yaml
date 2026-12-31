@@ -1,11 +1,11 @@
-# JobRat from the ready-made image. Your data is in ./data next to this file.
+# Jobrat from the ready-made image. Your data is in ./data next to this file.
 services:
   jobrat:
     image: ghcr.io/stefan-bc/jobrat:latest
     container_name: jobrat
     ports:
       - "${HOST_PORT:-2412}:2412"  # HOST_PORT in .env: the port on this machine
-    # JobRat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
+    # Jobrat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]

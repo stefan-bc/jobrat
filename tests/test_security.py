@@ -309,7 +309,7 @@ class Connections(unittest.TestCase):
 
 class Root(unittest.TestCase):
     def test_a_file_that_cannot_change_hands(self):
-        """JobRat gives up root anyway when the user can work with the folder as it is."""
+        """Jobrat gives up root anyway when the user can work with the folder as it is."""
         for works in (True, False):
             became = []
             with mock.patch.dict(os.environ, RUN_AS="1000:1000"), mock.patch.multiple(server.os, getuid=lambda: 0, lchown=mock.Mock(side_effect=OSError(30, "Read-only")), setgroups=lambda g: None,

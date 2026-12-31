@@ -1,4 +1,4 @@
-# JobRat
+# Jobrat
 
 Self-hosted job application tracker that makes job hunting less boring. Works with Claude, ChatGPT and any other AI app that supports MCP.
 
@@ -36,14 +36,14 @@ docker compose up -d
 <summary>Or copy compose.yaml</summary>
 
 ```yaml
-# JobRat from the ready-made image. Your data is in ./data next to this file.
+# Jobrat from the ready-made image. Your data is in ./data next to this file.
 services:
   jobrat:
     image: ghcr.io/stefan-bc/jobrat:latest
     container_name: jobrat
     ports:
       - "${HOST_PORT:-2412}:2412"  # HOST_PORT in .env: the port on this machine
-    # JobRat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
+    # Jobrat starts as root only to give ./data to user 1000, then carries on as that user with no special rights.
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
@@ -71,9 +71,9 @@ docker compose pull && docker compose up -d
 
 ## AI apps
 
-> Claude, find me 10 jobs, apply and log them in JobRat.
+> Claude, find me 10 jobs, apply and log them in Jobrat.
 
-JobRat doesn't apply for you, but an AI app with web access can help with that and log everything here. It can also:
+Jobrat doesn't apply for you, but an AI app with web access can help with that and log everything here. It can also:
 
 - write a cover letter from your own snippets
 - get you ready for an interview with questions you've had before
@@ -85,13 +85,13 @@ To connect Claude Code on the same computer, run this, then type `/mcp` in Claud
 claude mcp add --transport http --scope user jobrat http://localhost:2412/api/mcp
 ```
 
-For Claude on the web, ChatGPT and others, see [AI apps](wiki/AI-apps.md). You don't need AI to use JobRat.
+For Claude on the web, ChatGPT and others, see [AI apps](wiki/AI-apps.md). You don't need AI to use Jobrat.
 
 ## Reactive Resume
 
 If you make your CVs in [Reactive Resume](https://rxresu.me), connect it in Settings with its address and an API key.
 
-- Preview your CVs in JobRat, or open them in Reactive Resume to edit.
+- Preview your CVs in Jobrat, or open them in Reactive Resume to edit.
 - Jobs link to CVs by tag. The CV "CV Support Lead" goes with `cv-support-lead`, or you can pick one yourself.
 - Stats count each version of a CV separately.
 - "Save snapshot" keeps the PDF you sent, even if you change the CV later.
@@ -100,9 +100,9 @@ If both run in Docker, use your machine's network address instead of `localhost`
 
 ## Sign-in
 
-Email and password, with 2FA if you want it. Several people can use one JobRat, each with their own account.
+Email and password, with 2FA if you want it. Several people can use one Jobrat, each with their own account.
 
-**The first person to open a new JobRat creates its account, so do that before you put it online.** Use https there.
+**The first person to open a new Jobrat creates its account, so do that before you put it online.** Use https there.
 
 Google sign-in, email links, Authelia, Authentik, Tailscale, off-site backups and all other options are in [Server settings](wiki/Server.md).
 
@@ -128,4 +128,4 @@ npm run build   # writes app/static, which is committed
 
 Something broken? Check [What can go wrong](wiki/What-can-go-wrong.md), [open an issue](https://github.com/stefan-bc/jobrat/issues/new/choose) or [send a message](https://jobrat.app/#contact). New versions are in the [changelog](CHANGELOG.md).
 
-Company names come from [Wikidata](https://www.wikidata.org) (CC0), plus some added by hand. JobRat is [AGPL](LICENSE).
+Company names come from [Wikidata](https://www.wikidata.org) (CC0), plus some added by hand. Jobrat is [AGPL](LICENSE).

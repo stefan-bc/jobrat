@@ -1,4 +1,4 @@
-"""Docker's health check: is JobRat answering? Docker starts it as root, so it gives that up first."""
+"""Docker's health check: is Jobrat answering? Docker starts it as root, so it gives that up first."""
 import os, urllib.request
 
 if os.getuid() == 0:

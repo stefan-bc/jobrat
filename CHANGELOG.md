@@ -4,16 +4,16 @@
 
 This version fixes security problems. Please update.
 
-- A web page made for the purpose could freeze JobRat while it looked for a company's logo.
+- A web page made for the purpose could freeze Jobrat while it looked for a company's logo.
 - On a server with several accounts, one person could use the Reactive Resume connection to read pages on the server's own network.
-- With Google sign-in on, a prepared link could add its own headers to JobRat's reply.
+- With Google sign-in on, a prepared link could add its own headers to Jobrat's reply.
 - Idle connections could use up the server, and connecting new apps could be blocked for a day.
 - A stranger's wrong passwords no longer lock you out from your own address. Behind a reverse proxy, set `CLIENT_IP_HEADER` for this; the README says how.
 - An API key can no longer make other keys. Check the list of keys in Settings and revoke any you don't recognise.
 - Cells in the CSV download that start like a formula are now plain text.
 - Restoring a download checks its values, and large files are read one at a time.
-- JobRat stops running as root in more cases where it can't change the owner of the data folder. A new data folder is private to the user JobRat runs as.
-- Pages only run scripts that come from JobRat itself.
+- Jobrat stops running as root in more cases where it can't change the owner of the data folder. A new data folder is private to the user Jobrat runs as.
+- Pages only run scripts that come from Jobrat itself.
 
 ## 1.0.1 (2026-12-22)
 

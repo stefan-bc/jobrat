@@ -1,4 +1,4 @@
-"""JobRat: multi-user job tracker. Python stdlib only: HTTP server, SQLite, JSON API, MCP endpoint."""
+"""Jobrat: multi-user job tracker. Python stdlib only: HTTP server, SQLite, JSON API, MCP endpoint."""
 import collections, contextlib, contextvars, csv, functools, hashlib, http.client, io, ipaddress, json, os, queue, re, secrets, shutil, socket, sqlite3, ssl, sys, threading, time, uuid, urllib.error, urllib.request, datetime as dt
 from html import unescape as html_unescape
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -35,10 +35,10 @@ GOOGLE = (os.environ.get("GOOGLE_CLIENT_ID", "").strip(), os.environ.get("GOOGLE
 PRIVACY_URL = os.environ.get("PRIVACY_URL", "").strip()
 CLIENT_IP_HEADER = os.environ.get("CLIENT_IP_HEADER", "").strip()  # set by the proxy in front, e.g. CF-Connecting-IP
 if SIGN_UP and not (PASSWORD_LOGIN and mail.on and PUBLIC_URL.startswith("https://")):
-    raise SystemExit("SIGN_UP needs PUBLIC_URL (https), RESEND_API_KEY and MAIL_FROM, and JobRat's own sign-in.")
+    raise SystemExit("SIGN_UP needs PUBLIC_URL (https), RESEND_API_KEY and MAIL_FROM, and Jobrat's own sign-in.")
 if any(GOOGLE) and not (all(GOOGLE) and PUBLIC_URL and PASSWORD_LOGIN):
-    raise SystemExit("Google sign-in needs GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, PUBLIC_URL and JobRat's own sign-in.")
-# For trying JobRat out: no accounts, a throwaway copy of made-up data for each visitor. See demo.py.
+    raise SystemExit("Google sign-in needs GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, PUBLIC_URL and Jobrat's own sign-in.")
+# For trying Jobrat out: no accounts, a throwaway copy of made-up data for each visitor. See demo.py.
 DEMO = os.environ.get("DEMO", "").strip().lower() in ("on", "1", "true", "yes")
 if DEMO and (SIGN_UP or DEV_USER or PROXY_AUTH_HEADER or _pw in ("on", "1", "true", "yes")):
     raise SystemExit("DEMO has no sign-in. Run it on its own, with its own data folder.")
@@ -274,7 +274,7 @@ def open_auth():
     global _auth_db, _login, _oauth, _accounts
     os.makedirs(DATA, exist_ok=True)
     os.makedirs(USERS_DIR, exist_ok=True)
-    if not os.path.exists(AUTH_DB_PATH):  # a new one: only for the user JobRat runs as, since it holds the authenticator secrets
+    if not os.path.exists(AUTH_DB_PATH):  # a new one: only for the user Jobrat runs as, since it holds the authenticator secrets
         with contextlib.suppress(OSError):
             os.chmod(DATA, 0o700)
     migrating = os.path.exists(LEGACY_DB_PATH) and not os.path.exists(AUTH_DB_PATH)
@@ -759,7 +759,7 @@ def _several():
 
 def _rr_opener(url):
     """For a server with several accounts. A Reactive Resume on the home network is fine, but only at the address typed:
-    it can't send JobRat on to another machine there."""
+    it can't send Jobrat on to another machine there."""
     p = urlsplit(url)
     infos = socket.getaddrinfo(p.hostname, p.port or (443 if p.scheme == "https" else 80), type=socket.SOCK_STREAM)
     if OPEN or all(_public(i[4][0]) for i in infos):
@@ -784,7 +784,7 @@ def _rr_opener(url):
         def redirect_request(self, req, fp, code, msg, headers, newurl):
             to = urlsplit(newurl)
             if to.scheme not in ("http", "https") or to.hostname != p.hostname:
-                raise ValueError(f"Reactive Resume moved JobRat to {to.scheme}://{to.netloc}. Enter that address in Settings instead")
+                raise ValueError(f"Reactive Resume moved Jobrat to {to.scheme}://{to.netloc}. Enter that address in Settings instead")
             return super().redirect_request(req, fp, code, msg, headers, newurl)
 
     class Http(urllib.request.HTTPHandler):
@@ -1435,7 +1435,7 @@ FILE_STAGE_COLS = ("id", "type", "occurred_at", "is_current", "outcome", "notes"
 def restore_json(d, dry=True):
     """Puts a file from export_json back. Only adds: what is here already stays as it is, apart from empty company and CV details."""
     if not isinstance(d, dict) or not isinstance(d.get("jobs"), list) or "exportedAt" not in d:
-        raise ValueError("This isn't a JobRat download. Choose the JSON file from Download my data")
+        raise ValueError("This isn't a Jobrat download. Choose the JSON file from Download my data")
     damaged, ts, new, companies = ValueError("The file is damaged, so nothing was restored"), now(), collections.Counter(), set()
 
     def rows(v):
@@ -1551,7 +1551,7 @@ def export_csv():
     return buf.getvalue().encode("utf-8")
 
 
-# ---------- import: a CSV from a spreadsheet, another tracker or JobRat itself ----------
+# ---------- import: a CSV from a spreadsheet, another tracker or Jobrat itself ----------
 IMPORT_FIELDS = {"title": "Job title", "company": "Company", "status": "Status", "applied_at": "Date applied",
                  "created_at": "Date saved", "location": "Location", "salary": "Pay", "url": "Link to the ad",
                  "notes": "Notes", "description": "Job ad text", "tags": "Tags", "source": "Found on",
@@ -1599,7 +1599,7 @@ def import_rows(text):
 def import_guess(columns):
     out, taken = [None] * len(columns), set()
     keys = [_key(c) for c in columns]
-    for i, k in enumerate(keys):  # exact names first, so JobRat's own export comes back as it went out
+    for i, k in enumerate(keys):  # exact names first, so Jobrat's own export comes back as it went out
         f = next((f for f in IMPORT_FIELDS if _key(f) == k), None)
         if f and f not in taken:
             out[i] = f; taken.add(f)
@@ -1770,7 +1770,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"cv": {"type": "string"}, "includeContent": {"type": "boolean"}}, "required": ["cv"]}},
     {"name": "update_cv", "description": "Update a CV variant's label, target_role, url or notes (or appendNote).",
      "inputSchema": {"type": "object", "properties": {"cv": {"type": "string"}, "label": {"type": "string"}, "target_role": {"type": "string"}, "url": {"type": "string"}, "notes": {"type": "string"}, "appendNote": {"type": "string"}}, "required": ["cv"]}},
-    {"name": "add_job", "description": "Add a job application to JobRat. Checks for an existing posting by URL or company+title first.",
+    {"name": "add_job", "description": "Add a job application to Jobrat. Checks for an existing posting by URL or company+title first.",
      "inputSchema": {"type": "object", "properties": JOB_PROPS, "required": ["company", "jobTitle", "jobDescription"]}},
     {"name": "add_jobs_batch", "description": "Add several jobs in one call; same behaviour as add_job per item.",
      "inputSchema": {"type": "object", "properties": {"jobs": {"type": "array", "items": {"type": "object", "properties": JOB_PROPS, "required": ["company", "jobTitle", "jobDescription"]}, "maxItems": 50}}, "required": ["jobs"]}},
@@ -1913,7 +1913,7 @@ def mcp_handle(msg):
         pv = params.get("protocolVersion") or "2025-06-18"
         return ok({"protocolVersion": pv, "capabilities": {"tools": {"listChanged": False}},
                    "serverInfo": {"name": "jobrat", "version": "1.0"},
-                   "instructions": "JobRat is the user's job application tracker. Use find_job before add_job on re-runs; tags route-<x> and cv-<y> drive the stats."})
+                   "instructions": "Jobrat is the user's job application tracker. Use find_job before add_job on re-runs; tags route-<x> and cv-<y> drive the stats."})
     if method == "ping":
         return ok({})
     if method == "tools/list":
@@ -2326,7 +2326,7 @@ def contact(b, ip):
         if len(_wrote) >= 20 or sum(1 for at, who in _wrote if who == ip and at > t - 3600) >= 3:
             raise login.Denied(f"Too many messages for now. Write to {CONTACT_TO} instead", 429)
         _wrote.append((t, ip))
-    if not mail.send(CONTACT_TO, "JobRat: message from the website", f"{text}\n\nFrom {email}", email):
+    if not mail.send(CONTACT_TO, "Jobrat: message from the website", f"{text}\n\nFrom {email}", email):
         raise login.Denied(f"This can't be sent right now. Write to {CONTACT_TO} instead", 503)
 
 
@@ -2672,7 +2672,7 @@ class H(BaseHTTPRequestHandler):
     def apps(self, method, p, b, user):
         """Saying yes to an app, and the list of apps in Settings. Only a person at a browser may do this, never a key."""
         if self.signed_in_by == "key":
-            return self.send(403, {"error": "Open JobRat in a browser to do this"})
+            return self.send(403, {"error": "Open Jobrat in a browser to do this"})
         if method == "GET" and p == []:
             return self.send(200, _oauth.grants(user["id"]))
         if method == "POST" and p == ["ask"]:
@@ -2740,7 +2740,7 @@ class H(BaseHTTPRequestHandler):
             return self.send(200, list_user_tokens(user["id"]))
         if p == ["tokens"] and method == "POST":
             if self.signed_in_by == "key":  # or a stolen key could make another that outlives it
-                return self.send(403, {"error": "Open JobRat in a browser to make a key"})
+                return self.send(403, {"error": "Open Jobrat in a browser to make a key"})
             return self.send(201, create_user_token(user["id"], b.get("label")))
         if len(p) == 2 and p[0] == "tokens" and method == "DELETE":
             revoke_user_token(user["id"], p[1])
@@ -3106,7 +3106,7 @@ def drop_root():
             except OSError as e:
                 failed = e
     if failed and not _works_as(uid, gid):
-        print(f"RUN_AS: can't hand {DATA} to user {uid} ({failed.strerror}), and that user can't write there, so JobRat runs as root. "
+        print(f"RUN_AS: can't hand {DATA} to user {uid} ({failed.strerror}), and that user can't write there, so Jobrat runs as root. "
               f"Give the folder to user {uid}, or set RUN_AS to the user it belongs to", flush=True)
         return
     os.setgroups([])
@@ -3119,7 +3119,7 @@ def turn_password_off(args):
     if len(args) != 1 or "@" not in args[0]:
         raise SystemExit("usage: server.py no-password EMAIL")
     if not PASSWORD_LOGIN:
-        raise SystemExit("JobRat's own sign-in is off on this server. Set PASSWORD_LOGIN=on first.")
+        raise SystemExit("Jobrat's own sign-in is off on this server. Set PASSWORD_LOGIN=on first.")
     open_auth()
     email = args[0].strip().lower()
     _login.no_password(email)
@@ -3133,7 +3133,7 @@ if __name__ == "__main__":
         sys.exit()
     open_auth()
     if _login and _login.needs_setup:
-        print(f"No account yet. Open {PUBLIC_URL or 'JobRat'} and create yours: the first visitor gets to.", flush=True)
+        print(f"No account yet. Open {PUBLIC_URL or 'Jobrat'} and create yours: the first visitor gets to.", flush=True)
     if DEMO:  # nothing to back up, and a visitor's typing never makes this server visit an address
         _logo_q.put = lambda *_: None
         _demo = demo.Demo(sys.modules[__name__], DATA, USERS_DIR)

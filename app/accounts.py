@@ -49,7 +49,7 @@ class Accounts:
 
     def _room(self):
         if self.full:
-            raise Denied("Sign-up is closed. This JobRat is not taking new accounts", 403, full=True)
+            raise Denied("Sign-up is closed. This Jobrat is not taking new accounts", 403, full=True)
 
     # --- links by email
     def _link(self, kind, email, uid, life):
@@ -71,11 +71,11 @@ class Accounts:
         user = self.login.find_user(email)
         if user and not user["disabled"]:
             token = self._link("password", email, user["id"], LINK_LIFE)
-            self.send(email, "Choose a new password for JobRat",
-                      f"Someone asked for a new password for your JobRat account. If it was you, open this link within an hour:\n\n{self.base}/password#{token}\n\nIf it wasn't you, ignore this email. Your password stays as it is.")
+            self.send(email, "Choose a new password for Jobrat",
+                      f"Someone asked for a new password for your Jobrat account. If it was you, open this link within an hour:\n\n{self.base}/password#{token}\n\nIf it wasn't you, ignore this email. Your password stays as it is.")
         elif not user and self.sign_up and not self.full:
             token = self._link("password", email, None, LINK_LIFE)
-            self.send(email, "Finish opening your JobRat account",
+            self.send(email, "Finish opening your Jobrat account",
                       f"Open this link within an hour to choose a password:\n\n{self.base}/password#{token}\n\nIf you didn't ask for an account, ignore this email and none is opened.")
 
     def _find(self, kind, token):
@@ -116,8 +116,8 @@ class Accounts:
         self.db.execute("INSERT INTO logins(user_id,password) VALUES(?,?)", (uid, login.NO_PASSWORD))
         self.full  # the last place taken closes sign-up for good
         if welcome and self.send:
-            self.send(email, "Thank you for joining JobRat",
-                      f"Thank you for opening a JobRat account. It is ready to use:\n\n{self.base}\n\nA good first step is to add the jobs you have already applied to, then the date of your next interview.\n\nYou can download everything you put in, or delete the account, in Settings.\n\nYou're getting this because this address was used to open an account at {self.base}.")
+            self.send(email, "Thank you for joining Jobrat",
+                      f"Thank you for opening a Jobrat account. It is ready to use:\n\n{self.base}\n\nA good first step is to add the jobs you have already applied to, then the date of your next interview.\n\nYou can download everything you put in, or delete the account, in Settings.\n\nYou're getting this because this address was used to open an account at {self.base}.")
         return uid
 
     # --- Google
@@ -169,7 +169,7 @@ class Accounts:
                 if user and not (email.endswith("@gmail.com") or c.get("hd")):
                     raise Denied("You already have an account with this email. Sign in with your password")
                 if not user and not self.sign_up:
-                    raise Denied("There is no JobRat account for this Google account")
+                    raise Denied("There is no Jobrat account for this Google account")
                 if not user:
                     self._room()
                 uid = user["id"] if user else self._open(email, welcome=False)  # Google sign-ups asked for no email

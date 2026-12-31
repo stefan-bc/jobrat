@@ -234,11 +234,11 @@ export default function App() {
   return (
     <MenuContext value={openMenu}>
     <div className="flex h-full flex-col md:bg-sidebar">
-      {me.signedInBy === "demo" && <p className="shrink-0 border-b bg-muted px-4 py-2 text-center text-xs text-pretty max-md:flex max-md:h-10 max-md:items-center max-md:justify-between max-md:py-0"><span className="max-md:hidden">This is a demo with made-up jobs. Only you see your changes, and they are deleted after 2 hours without use. </span><span className="md:hidden">Demo, cleared after 2 hours unused</span><a className="font-medium underline underline-offset-2 max-md:py-3" href="https://jobrat.app/#run">Get your own JobRat</a></p>}
+      {me.signedInBy === "demo" && <p className="shrink-0 border-b bg-muted px-4 py-2 text-center text-xs text-pretty max-md:flex max-md:h-10 max-md:items-center max-md:justify-between max-md:py-0"><span className="max-md:hidden">This is a demo with made-up jobs. Only you see your changes, and they are deleted after 2 hours without use. </span><span className="md:hidden">Demo, cleared after 2 hours unused</span><a className="font-medium underline underline-offset-2 max-md:py-3" href="https://jobrat.app/#run">Get your own Jobrat</a></p>}
       <div className="flex min-h-0 flex-1">
       <nav className={cn("hidden w-55 flex-col gap-0.5 overflow-y-auto bg-sidebar px-2 py-3 transition-[width] md:flex", mini && "w-12 px-1.5")}>
         <div className={cn("mb-1 flex h-9 shrink-0 items-center gap-2 px-1", mini && "justify-center px-0")}>
-          <button type="button" className={cn("flex items-center gap-2 rounded-md px-1 py-1 font-semibold hover:bg-sidebar-accent", mini && "hidden")} onClick={() => go("jobs", "applied")}><Logo />JobRat</button>
+          <button type="button" className={cn("flex items-center gap-2 rounded-md px-1 py-1 font-semibold hover:bg-sidebar-accent", mini && "hidden")} onClick={() => go("jobs", "applied")}><Logo />Jobrat</button>
           <span className={cn("flex-1", mini && "hidden")} />
           <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={mini ? "Expand sidebar" : "Collapse sidebar"} title={(mini ? "Expand" : "Collapse") + " sidebar (⌘B)"}
             onClick={() => setMini((m) => !m)}><Ic name={mini ? "IconSidebarOpen" : "IconSidebarClose"} /></Button>
@@ -291,7 +291,7 @@ export default function App() {
       {openQ && <QuestionPanel key={openQ.id} x={openQ} {...{ call, toast, close: closePanel, reload: load }} />}
       <Sheet open={navOpen} onOpenChange={(o) => { if (!o) closeMenu(); }}>
         <SheetContent side="left" showCloseButton={false} className="gap-0 overflow-y-auto bg-sidebar px-2 pt-[calc(4px+env(safe-area-inset-top))] pb-[calc(8px+env(safe-area-inset-bottom))] md:hidden">
-          <div className="mb-1 flex h-11 shrink-0 items-center justify-between pl-2.5"><SheetTitle className="flex items-center gap-2 text-sm font-semibold"><Logo />JobRat</SheetTitle><Button variant="ghost" size="icon-sm" aria-label="Close" onClick={closeMenu}><Ic name="IconX" /></Button></div>
+          <div className="mb-1 flex h-11 shrink-0 items-center justify-between pl-2.5"><SheetTitle className="flex items-center gap-2 text-sm font-semibold"><Logo />Jobrat</SheetTitle><Button variant="ghost" size="icon-sm" aria-label="Close" onClick={closeMenu}><Ic name="IconX" /></Button></div>
           {[["search", "IconSearch", "Search everything"], ["drafts", "IconPencil", "Review"], ...NAV.slice(4), ["settings", "IconSettings", "Settings"]].map(([p, i, l]) => {
             const on = p === "drafts" ? page === "jobs" && view === "drafts" : page === p;
             return (

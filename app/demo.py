@@ -1,4 +1,4 @@
-"""DEMO=on: a JobRat anyone can try. Each visitor gets a copy of made-up data that nobody else sees and that is deleted when they stop using it.
+"""DEMO=on: a Jobrat anyone can try. Each visitor gets a copy of made-up data that nobody else sees and that is deleted when they stop using it.
 There are no accounts, and nothing here outlives a restart."""
 import datetime as dt, os, secrets, shutil, threading, time
 
@@ -165,7 +165,7 @@ What you get
 - 25 days of holiday and a pension
 - A budget for courses
 
-This ad was made up for the JobRat demo. {company} did not write it and is not connected to JobRat."""
+This ad was made up for the Jobrat demo. {company} did not write it and is not connected to Jobrat."""
 # industry, head office, what it does, website (its icon is the logo)
 COMPANIES = {
     "Stripe": ("Payments", "San Francisco", "Payment software for online businesses.", "stripe.com"),

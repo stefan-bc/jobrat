@@ -4,10 +4,10 @@ export async function api(method, path, body) {
     method,
     headers: body ? { "Content-Type": "application/json" } : {},
     body: body ? JSON.stringify(body) : undefined,
-  }).catch(() => { throw new Error("Could not reach JobRat. Check your connection, then reload the page"); });
+  }).catch(() => { throw new Error("Could not reach Jobrat. Check your connection, then reload the page"); });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) {
-    const err = new Error(j.error || r.statusText || (r.status >= 502 ? "JobRat did not answer in time. Try again in a minute" : `Request failed (${r.status})`));
+    const err = new Error(j.error || r.statusText || (r.status >= 502 ? "Jobrat did not answer in time. Try again in a minute" : `Request failed (${r.status})`));
     err.status = r.status;
     err.data = j;
     throw err;
@@ -183,6 +183,6 @@ export async function copyText(text) {
 const ENT = { lt: "<", gt: ">", quot: '"', amp: "&", nbsp: " ", "#39": "'", "#x27": "'" };
 export const plain = (h) => (h || "").replace(/<\/p>\s*<p>/g, "\n\n").replace(/<br\s*\/?>|<\/(li|div|h\d)>/g, "\n").replace(/<[^>]+>/g, "").replace(/&(lt|gt|quot|amp|nbsp|#39|#x27);/g, (_, e) => ENT[e]);
 
-// Settings, About JobRat. Empty = not shown.
+// Settings, About Jobrat. Empty = not shown.
 export const GITHUB_URL = "https://github.com/stefan-bc/jobrat";
 export const SUPPORT_URL = "";

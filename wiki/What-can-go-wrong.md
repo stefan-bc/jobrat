@@ -2,13 +2,13 @@
 
 ## Connecting the Chrome extension
 
-### "That address did not answer like JobRat"
+### "That address did not answer like Jobrat"
 
-The address opens something, but it doesn't have JobRat's sign-in for apps. JobRat may be an older version. Update the server and restart it, then press Connect again. Check the port as well, since another program may be using it.
+The address opens something, but it doesn't have Jobrat's sign-in for apps. Jobrat may be an older version. Update the server and restart it, then press Connect again. Check the port as well, since another program may be using it.
 
 ### It keeps asking you to sign in again
 
-Cloudflare Access, or something like it, sits in front of your JobRat and its sign-in ran out. Press Sign in and the extension opens that page in a tab. How long a sign-in lasts is set in Cloudflare, under the application's session duration.
+Cloudflare Access, or something like it, sits in front of your Jobrat and its sign-in ran out. Press Sign in and the extension opens that page in a tab. How long a sign-in lasts is set in Cloudflare, under the application's session duration.
 
 ### "The tab was closed before you signed in"
 
@@ -30,7 +30,7 @@ With the password off, an email address is enough to sign in. A server with one 
 
 ### "Too many tries"
 
-Ten wrong tries in 15 minutes block sign-in to that account from that address. The message says how long is left. If it was someone else and JobRat is behind a reverse proxy, set `CLIENT_IP_HEADER` as [Server settings](Server.md#wrong-passwords) describes, so that their tries don't count as yours.
+Ten wrong tries in 15 minutes block sign-in to that account from that address. The message says how long is left. If it was someone else and Jobrat is behind a reverse proxy, set `CLIENT_IP_HEADER` as [Server settings](Server.md#wrong-passwords) describes, so that their tries don't count as yours.
 
 ### A lost password or authenticator
 
@@ -52,15 +52,15 @@ Don't close sign-up on a public server with `SIGN_UP=off`. That setting also tur
 
 ### "Permission denied" when you open files in `data/`
 
-This happens on Linux. JobRat runs as user 1000 and gives itself the files in `data/` each time it starts. If your own user has another number (`id -u` shows it), put that number in `RUN_AS` in `compose.yaml`, for example `RUN_AS=1001:1001`, and run `docker compose up -d`.
+This happens on Linux. Jobrat runs as user 1000 and gives itself the files in `data/` each time it starts. If your own user has another number (`id -u` shows it), put that number in `RUN_AS` in `compose.yaml`, for example `RUN_AS=1001:1001`, and run `docker compose up -d`.
 
-If the log says "can't hand /data to user 1000", the disk doesn't allow a change of owner, which is common with network shares. JobRat still works, but it keeps running as root.
+If the log says "can't hand /data to user 1000", the disk doesn't allow a change of owner, which is common with network shares. Jobrat still works, but it keeps running as root.
 
 ### The server's disk fails
 
-JobRat copies every database once a day and keeps 14 days, but the copies are in `data/backups/` on the same disk as the originals. Copy `data/` to another machine as well. It holds the hashed passwords and the authenticator secrets, so keep that copy private.
+Jobrat copies every database once a day and keeps 14 days, but the copies are in `data/backups/` on the same disk as the originals. Copy `data/` to another machine as well. It holds the hashed passwords and the authenticator secrets, so keep that copy private.
 
-JobRat can also send an encrypted copy to online storage every day; [Server settings](Server.md#backups) has the details. If the storage is a Cloudflare R2 bucket limited to the EU, use the address with `.eu.` in it, because the default one doesn't find the bucket. Just after you turn R2 on, both addresses can refuse connections for a minute.
+Jobrat can also send an encrypted copy to online storage every day; [Server settings](Server.md#backups) has the details. If the storage is a Cloudflare R2 bucket limited to the EU, use the address with `.eu.` in it, because the default one doesn't find the bucket. Just after you turn R2 on, both addresses can refuse connections for a minute.
 
 ### Restoring a backup
 
@@ -68,7 +68,7 @@ To put one person's records back, use Settings, Restore my data, with the JSON f
 
 The steps below bring back a whole server. Each daily backup holds `auth.db`, one `<account>.db` per account, and `<account>_files/cv_snapshots/` if that account saved CV PDFs.
 
-Stop JobRat first and move the current `data/` aside so you can go back if something goes wrong:
+Stop Jobrat first and move the current `data/` aside so you can go back if something goes wrong:
 
 ```sh
 docker compose down
@@ -98,7 +98,7 @@ for f in users.txt domains.txt agencies.txt; do
 done
 ```
 
-On a server where JobRat runs as user 1000 from the start, set ownership so the container user can write to the restored files:
+On a server where Jobrat runs as user 1000 from the start, set ownership so the container user can write to the restored files:
 
 ```sh
 chown -R 1000:1000 data
@@ -106,7 +106,7 @@ chown -R 1000:1000 data
 
 Never copy a backup over an existing `data/` folder without clearing old `-wal` and `-shm` files beside `auth.db` and `jobs.db`; starting into a fresh `data/` avoids that.
 
-Start JobRat again, sign in, and check your jobs, cover letter snippets and CV PDFs:
+Start Jobrat again, sign in, and check your jobs, cover letter snippets and CV PDFs:
 
 ```sh
 docker compose up -d
@@ -116,7 +116,7 @@ Accounts deleted and API keys or connected apps removed since the backup date co
 
 ### Claude can't connect, but the website works
 
-Cloudflare Access is probably stopping it. `/api/mcp` needs its own Access application with a Bypass policy. JobRat still asks for a key there.
+Cloudflare Access is probably stopping it. `/api/mcp` needs its own Access application with a Bypass policy. Jobrat still asks for a key there.
 
 That is enough for a key. When Claude signs in without one, it also needs `/.well-known/oauth-authorization-server`, `/.well-known/oauth-protected-resource`, `/oauth/register`, `/oauth/token` and `/oauth/revoke` to get past Cloudflare. Leave `/oauth/authorize` behind Access, because that is the page a person opens.
 
@@ -130,7 +130,7 @@ The storage key works but isn't allowed to open that bucket. In Cloudflare, open
 
 ### A company has the wrong logo
 
-JobRat had to guess the company's website and found someone else's. Open the company and fill in its website. The old logo is dropped and a new one is fetched from that site. Reload the page after a minute.
+Jobrat had to guess the company's website and found someone else's. Open the company and fill in its website. The old logo is dropped and a new one is fetched from that site. Reload the page after a minute.
 
 ### The old icon still shows after an update
 
