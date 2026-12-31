@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.4 (2026-12-31)
+
+- Settings shows which version you have, under About Jobrat.
+
 ## 1.0.3 (2026-12-31)
 
 - The name is now written Jobrat, not JobRat.

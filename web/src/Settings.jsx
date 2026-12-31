@@ -5,7 +5,7 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRad
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
-import { api, DATE_FORMATS, TIME_FORMATS, day, ago, THEMES, getTheme, applyTheme, copyText, GITHUB_URL, SUPPORT_URL } from "./lib.js";
+import { api, DATE_FORMATS, TIME_FORMATS, day, ago, THEMES, getTheme, applyTheme, copyText, GITHUB_URL, VERSION, SUPPORT_URL } from "./lib.js";
 import { Ic, Tone, useAsk } from "./ui.jsx";
 import { Page, Header } from "./parts.jsx";
 import { FormField, PasswordSettings, FirstPassword, DeleteAccount, TwoStepSettings, useAccount, GoogleMark } from "./SignIn.jsx";
@@ -440,6 +440,7 @@ export function SettingsPage({ section, openSection, back, call, toast, me, fmt,
             </Conn>
           </Group>}
           <Group title="About Jobrat" at={at}>
+            <LinkRow href={GITHUB_URL + "/releases"} icon="IconTag" label="Version" to={VERSION} />
             <LinkRow href="https://jobrat.app" icon="IconWorld" label="Website" to="jobrat.app" />
             {GITHUB_URL && <LinkRow href={GITHUB_URL} icon="IconCode" label="Source code" to="GitHub" />}
             {SUPPORT_URL && <LinkRow href={SUPPORT_URL} icon="IconHeart" label="Support Jobrat" to="GitHub Sponsors" />}

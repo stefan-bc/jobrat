@@ -183,6 +183,7 @@ export async function copyText(text) {
 const ENT = { lt: "<", gt: ">", quot: '"', amp: "&", nbsp: " ", "#39": "'", "#x27": "'" };
 export const plain = (h) => (h || "").replace(/<\/p>\s*<p>/g, "\n\n").replace(/<br\s*\/?>|<\/(li|div|h\d)>/g, "\n").replace(/<[^>]+>/g, "").replace(/&(lt|gt|quot|amp|nbsp|#39|#x27);/g, (_, e) => ENT[e]);
 
-// Settings, About Jobrat. Empty = not shown.
+// Settings, About Jobrat. Empty = not shown. VERSION goes up with every tag.
+export const VERSION = "1.0.4";
 export const GITHUB_URL = "https://github.com/stefan-bc/jobrat";
 export const SUPPORT_URL = "";
