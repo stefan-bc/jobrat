@@ -1,5 +1,9 @@
 # Changes
 
+## 1.0.3 (2026-12-31)
+
+- The name is now written Jobrat, not JobRat.
+
 ## 1.0.2 (2026-12-22)
 
 This version fixes security problems. Please update.
